@@ -5,6 +5,13 @@
 <!--
   PEOPLE OF THE PRANA: Nervous System First Aid Kit page (peopleoftheprana.com/nervous-system-first-aid-kit/)
   ------------------------------------------------------------------
+  Version 13 (V13), December 2, 2026: notes on V12.
+  - "Dose your breath like medicine.": the Calming, Balancing and Energizing cards on phones and tablets. Since the cards moved
+    onto their wallpapers (V7), the old tablet and phone layout (badge in an 84 or 120 px column, words beside it) squeezed the
+    whole cream panel into that narrow column, one word a line. Now on a phone each card reads as on a computer (badge centred,
+    then the name, the subtitle, its minute and the words), and on a tablet the badge sits beside the words. The computer is as it
+    was.
+
   Version 12 (V12), November 30, 2026: Esther's notes of November 30 (Part 5).
   - The badge (a person sitting in a pair of lungs, on a coral circle) is centred on the page, above "Breathe through anything.
     (Especially the hard stuff.)". It still breathes and sends out its ripple.
@@ -1163,6 +1170,19 @@ body { margin: 0; background: #F6F1E6; }
   .potp-r .path ol { grid-template-columns: minmax(0, 1fr); }
   .potp-r .path ol::before { left: 8px; right: auto; }
   .potp-r .path ol::after { left: 8px; width: 1.5px; height: calc(var(--at) * (100% - 16px) / 7); }
+}
+
+/* ================= V13, December 2, 2026: the three series cards on tablets and phones (the computer is unchanged) ================= */
+@media (max-width: 960px) {
+  .potp-r.nk .series > li.s-wall { display: block; padding: clamp(14px, 3vw, 22px); }
+  .potp-r.nk .series .series-panel { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 26px; align-items: start; height: auto; }
+  .potp-r.nk .series .series-panel img { grid-row: 1 / span 4; width: 100%; margin: 0; }
+  .potp-r.nk .series .series-panel > :not(img) { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .potp-r.nk .series .series-panel { display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 24px; }
+  .potp-r.nk .series .series-panel img { width: 58%; max-width: 230px; margin: 0 auto 8px; }
+  .potp-r.nk .series .series-panel h3 { font-size: 24px; }
 }
 </style>
 <div class="potp-r pd nk cx cx-nk">

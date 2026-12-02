@@ -5,6 +5,9 @@
 <!--
   PEOPLE OF THE PRANA: Nervous System First Aid Kit page (peopleoftheprana.com/nervous-system-first-aid-kit/)
   ------------------------------------------------------------------
+  Version 13 (V13), le 2 décembre 2026 : « Dosez votre souffle comme un remède » : les cartes des trois séries sur téléphone et
+  tablette (elles étaient écrasées dans une colonne étroite, un mot par ligne), comme la page anglaise. L'ordinateur est inchangé.
+
   Version 12 (V12), le 30 novembre 2026 : l'insigne centré au-dessus du titre; les roses plus pâles d'avant le 24 novembre
   (#F7D6CC et #F0B3A4), comme la page anglaise.
   Toutes les pages (V12) : la partie 1 d'Esther, comme en anglais. Le menu du haut revient dans l'en-tête de chaque page (pages,
@@ -1151,6 +1154,19 @@ body { margin: 0; background: #F6F1E6; }
   .potp-r .path ol { grid-template-columns: minmax(0, 1fr); }
   .potp-r .path ol::before { left: 8px; right: auto; }
   .potp-r .path ol::after { left: 8px; width: 1.5px; height: calc(var(--at) * (100% - 16px) / 7); }
+}
+
+/* ================= V13, December 2, 2026: the three series cards on tablets and phones (the computer is unchanged) ================= */
+@media (max-width: 960px) {
+  .potp-r.nk .series > li.s-wall { display: block; padding: clamp(14px, 3vw, 22px); }
+  .potp-r.nk .series .series-panel { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 26px; align-items: start; height: auto; }
+  .potp-r.nk .series .series-panel img { grid-row: 1 / span 4; width: 100%; margin: 0; }
+  .potp-r.nk .series .series-panel > :not(img) { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .potp-r.nk .series .series-panel { display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 24px; }
+  .potp-r.nk .series .series-panel img { width: 58%; max-width: 230px; margin: 0 auto 8px; }
+  .potp-r.nk .series .series-panel h3 { font-size: 24px; }
 }
 </style>
 <div class="potp-r lang-fr pd nk cx cx-nk" lang="fr-CA">

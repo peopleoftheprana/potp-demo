@@ -5,6 +5,14 @@
 <!--
   PEOPLE OF THE PRANA: About page (peopleoftheprana.com/about/)
   ------------------------------------------------------------------
+  Version 13 (V13), December 2, 2026: notes on V12.
+  - The moving banner at the top shows the whole figures, heads included: it sat partly under the site's header (it was pulled
+    up into the hero's top margin), and it is taller, 180 px on a computer (was 155), 132 px on a phone (was 110). It sits flush
+    under the header, still scrolling right to left, still for anyone who turns off motion.
+  - "Are you in?": the jitter now plays when it is seen. It flickers and shakes into place each time it comes into view (it played
+    once as the page loaded, so it was usually over before anyone looked), then shivers again every 10 seconds, one Calm Breath,
+    while it stays on screen. Anyone who turns off motion sees it standing still.
+
   Version 12 (V12), November 30, 2026: Esther's notes of November 30 (Part 6).
   - "Are you in?" flickers and shakes into place as it fades in, then settles after about a second (Esther's keyframes); anyone who
     turns off motion sees it standing still.
@@ -1008,6 +1016,43 @@ body { margin: 0; background: #054C59; }
   .potp-r .path ol::before { left: 8px; right: auto; }
   .potp-r .path ol::after { left: 8px; width: 1.5px; height: calc(var(--at) * (100% - 16px) / 7); }
 }
+
+/* ================= V13, December 2, 2026: About us ================= */
+/* the banner: the whole figures show, flush under the header (it was pulled up under it), and taller */
+.potp-r.ab .hero { padding-top: 0; }
+.potp-r.ab .ab-band { height: 180px; margin: 0 0 clamp(28px, 4vw, 48px); background-size: 313px 180px; animation-name: ab-band-13; }
+@keyframes ab-band-13 { to { background-position: -313px 0; } }
+@media (max-width: 600px) { .potp-r.ab .ab-band { height: 132px; background-size: 229.5px 132px; animation-name: ab-band-13s; } }
+@keyframes ab-band-13s { to { background-position: -229.5px 0; } }
+/* "Are you in?": jitters in each time it comes into view, then shivers again every 10 s while it is on screen (script below) */
+.potp-r.ab .are-you-in { animation: none; }
+.potp-r.ab.ayi-js .are-you-in { opacity: 0; }
+.potp-r.ab.ayi-js .are-you-in.ayi-seen { opacity: 1; }
+.potp-r.ab .are-you-in.ayi-in { animation: ab-jitter-in 1.5s linear both; }
+.potp-r.ab .are-you-in.ayi-again { animation: ab-jitter-again .9s linear both; }
+@keyframes ab-jitter-in {
+  0% { opacity: 0; transform: translate(0, 0); }
+  8% { opacity: .5; transform: translate(-8px, 2px) rotate(-3deg); }
+  16% { opacity: .1; transform: translate(8px, -3px) rotate(3deg); }
+  26% { opacity: .75; transform: translate(-6px, 3px) rotate(-2deg); }
+  36% { opacity: .25; transform: translate(6px, -2px) rotate(2deg); }
+  48% { opacity: .9; transform: translate(-4px, 2px) rotate(-1deg); }
+  60% { opacity: .55; transform: translate(3px, -1px) rotate(.8deg); }
+  72% { opacity: 1; transform: translate(-2px, 1px); }
+  86% { opacity: .85; transform: translate(1px, 0); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ab-jitter-again {
+  0% { opacity: 1; transform: none; }
+  12% { opacity: .55; transform: translate(-7px, 2px) rotate(-2.5deg); }
+  26% { opacity: 1; transform: translate(7px, -2px) rotate(2.5deg); }
+  40% { opacity: .7; transform: translate(-5px, 1px) rotate(-1.5deg); }
+  56% { opacity: 1; transform: translate(4px, -1px) rotate(1deg); }
+  72% { transform: translate(-2px, 1px); }
+  86% { transform: translate(1px, 0); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .potp-r.ab .ab-band, .potp-r.ab .are-you-in { animation: none !important; opacity: 1 !important; } }
 </style>
 <div class="potp-r ab cx cx-ab">
 
@@ -1045,7 +1090,7 @@ body { margin: 0; background: #054C59; }
 
   <!-- 1. HERO: the mission -->
   <header class="hero on-ink">
-    <!-- V12: the turquoise banner, scrolling -->
+    <!-- V12: the turquoise banner, scrolling. V13: the whole figures show, flush under the header -->
     <div class="ab-band" role="img" aria-label="A row of people meditating"></div>
     <div class="wrap">
       <div class="ab-head">
@@ -1688,6 +1733,25 @@ body { margin: 0; background: #054C59; }
       .then(function (j) { if (!j || !j.ok) throw new Error("x"); f.reset(); msg.textContent = M.m_done.replace("{e}", email); btn.disabled = false; })
       .catch(function () { msg.textContent = M.m_err; btn.disabled = false; });
   });
+})();
+</script>
+<script>
+/* V13: "Are you in?" jitters into place each time it comes into view, then shivers again every 10 seconds (one Calm Breath) while
+   it stays on screen. Anyone who turns off motion sees it standing still. */
+(function () {
+  var el = document.querySelector(".potp-r.ab .are-you-in"); if (!el || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var root = el.closest(".potp-r"), t = null;
+  root.classList.add("ayi-js");
+  function run(cls) { el.classList.remove("ayi-in", "ayi-again"); void el.offsetWidth; el.classList.add(cls, "ayi-seen"); }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      clearInterval(t); t = null;
+      if (!e.isIntersecting) return;
+      run("ayi-in");
+      t = setInterval(function () { if (!document.hidden) run("ayi-again"); }, 10000);
+    });
+  }, { threshold: .6 }).observe(el);
 })();
 </script>
 
