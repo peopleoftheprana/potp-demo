@@ -6,19 +6,18 @@
 <title>People of the Prana</title>
 <meta name="robots" content="noindex, nofollow">
 <!--
-  PEOPLE OF THE PRANA: the test site, December 3, 2026 (V14)
+  PEOPLE OF THE PRANA: the test site, December 3, 2026 (V15)
   ------------------------------------------------------------------
-  The V12 pages in English and Canadian French, linked the way the live site will be: Home, BEAT + BREATH, Begin with Breath,
+  The pages in English and Canadian French, linked the way the live site will be: Home, BEAT + BREATH, Begin with Breath,
   Nervous System First Aid Kit, Wake Up & Breathe, About us, For organizations, the Facilitator Certification, the waitlist pages,
-  and three checkout designs (A, B, C) for each of BEAT + BREATH, Begin with Breath and Wake Up & Breathe. The checkout address
-  (/checkout/beat-breath/ and so on) opens design A; /checkout/<program>/design-b/ and design-c/ open the others (French:
-  /fr/commande/<program>/modele-b/), and /checkout/designs/ shows all nine side by side. On a checkout page, a small panel at the
-  bottom switches between the designs (test copy only).
-  V13 changes five pages (the others are V12): the homepage hero on a computer, the video with Ezra as a silent loop on
-  BEAT + BREATH, the series cards on phones on the First Aid Kit, the line under the certification page's first button, and
-  the About us banner and "Are you in?".
-  V14: the homepage runs app version 14 (Esther's introduction in Begin here and in her welcome, and her abdominal breathing
-  recording in Deep abdominal breathing; the tracks play from audio/), and the BEAT + BREATH page's Breathing Room has its logo. On the live site the pages' forms post to BreatheCRM; on this test copy nothing is sent.
+  and the checkout pages.
+  V15: the homepage follows Ma'amo's "Edits for V13" (the hero laid out like Begin with Breath, the breath literacy section,
+  the player without its safety paragraph, the banner above the app, the lime buttons, the testimonials, More about us, the
+  close) and runs app version 15. The new offers and prices are on every page. Five checkout pages (BEAT + BREATH Method,
+  Begin with Breath, Nervous System First Aid Kit, Wake Up & Breathe, The Breathing Room) and the thank-you page replace the
+  nine V12 designs: /checkout/<program>/ (French: /fr/commande/<program>/) and /checkout/thank-you/?p=<program>.
+  The seven tracks in audio/ are remastered to the same loudness.
+  On the live site the forms post to BreatheCRM and the checkouts open Stripe; on this test copy nothing is sent.
   This page opens each one from pages/<page>-<lang>.html; the app's tracks play from audio/ and the BEAT + BREATH video (a silent loop) from media/.
 -->
 <style>
@@ -166,11 +165,11 @@ button, select { font: inherit; color: inherit; }
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var PAGES = ["home", "bb", "bwb", "nk", "wub", "ab", "corp", "cert", "ckbb_a", "ckbb_b", "ckbb_c", "ckbwb_a", "ckbwb_b", "ckbwb_c", "ckwub_a", "ckwub_b", "ckwub_c", "wlnk", "wlcert", "wlaff", "ckdesigns"];
-  var PATH = {"en": {"home": "/", "corp": "/corporate/", "bb": "/beat-breath/", "bwb": "/begin-with-breath/", "nk": "/nervous-system-first-aid-kit/", "wub": "/wake-up-and-breathe/", "ab": "/about/", "cert": "/beat-breath-certification/", "wlnk": "/waitlist/nervous-system-first-aid-kit/", "wlcert": "/waitlist/certification/", "wlaff": "/waitlist/affiliate-program/", "ckdesigns": "/checkout/designs/", "ckbb_a": "/checkout/beat-breath/", "ckbb_b": "/checkout/beat-breath/design-b/", "ckbb_c": "/checkout/beat-breath/design-c/", "ckbwb_a": "/checkout/begin-with-breath/", "ckbwb_b": "/checkout/begin-with-breath/design-b/", "ckbwb_c": "/checkout/begin-with-breath/design-c/", "ckwub_a": "/checkout/wake-up-and-breathe/", "ckwub_b": "/checkout/wake-up-and-breathe/design-b/", "ckwub_c": "/checkout/wake-up-and-breathe/design-c/"}, "fr": {"home": "/fr/", "corp": "/fr/organisations/", "bb": "/fr/beat-breath/", "bwb": "/fr/begin-with-breath/", "nk": "/fr/nervous-system-first-aid-kit/", "wub": "/fr/wake-up-and-breathe/", "ab": "/fr/a-propos/", "cert": "/fr/beat-breath-certification/", "wlnk": "/fr/liste-d-attente/nervous-system-first-aid-kit/", "wlcert": "/fr/liste-d-attente/certification/", "wlaff": "/fr/liste-d-attente/programme-d-affiliation/", "ckdesigns": "/fr/commande/modeles/", "ckbb_a": "/fr/commande/beat-breath/", "ckbb_b": "/fr/commande/beat-breath/modele-b/", "ckbb_c": "/fr/commande/beat-breath/modele-c/", "ckbwb_a": "/fr/commande/begin-with-breath/", "ckbwb_b": "/fr/commande/begin-with-breath/modele-b/", "ckbwb_c": "/fr/commande/begin-with-breath/modele-c/", "ckwub_a": "/fr/commande/wake-up-and-breathe/", "ckwub_b": "/fr/commande/wake-up-and-breathe/modele-b/", "ckwub_c": "/fr/commande/wake-up-and-breathe/modele-c/"}};
+  var PAGES = ["home", "bb", "bwb", "nk", "wub", "ab", "corp", "cert", "wlnk", "wlcert", "wlaff", "ckbb", "ckbwb", "cknk", "ckwub", "ckroom", "ckty"];
+  var PATH = {"en": {"home": "/", "corp": "/corporate/", "bb": "/beat-breath/", "bwb": "/begin-with-breath/", "nk": "/nervous-system-first-aid-kit/", "wub": "/wake-up-and-breathe/", "ab": "/about/", "cert": "/beat-breath-certification/", "wlnk": "/waitlist/nervous-system-first-aid-kit/", "wlcert": "/waitlist/certification/", "wlaff": "/waitlist/affiliate-program/", "ckbb": "/checkout/beat-breath/", "ckbwb": "/checkout/begin-with-breath/", "cknk": "/checkout/nervous-system-first-aid-kit/", "ckwub": "/checkout/wake-up-and-breathe/", "ckroom": "/checkout/the-breathing-room/", "ckty": "/checkout/thank-you/"}, "fr": {"home": "/fr/", "corp": "/fr/organisations/", "bb": "/fr/beat-breath/", "bwb": "/fr/begin-with-breath/", "nk": "/fr/nervous-system-first-aid-kit/", "wub": "/fr/wake-up-and-breathe/", "ab": "/fr/a-propos/", "cert": "/fr/beat-breath-certification/", "wlnk": "/fr/liste-d-attente/nervous-system-first-aid-kit/", "wlcert": "/fr/liste-d-attente/certification/", "wlaff": "/fr/liste-d-attente/programme-d-affiliation/", "ckbb": "/fr/commande/beat-breath/", "ckbwb": "/fr/commande/begin-with-breath/", "cknk": "/fr/commande/nervous-system-first-aid-kit/", "ckwub": "/fr/commande/wake-up-and-breathe/", "ckroom": "/fr/commande/the-breathing-room/", "ckty": "/fr/commande/merci/"}};
   var UI = {
     en: {
-      tabs: {"home": "Home", "corp": "For organizations", "bb": "BEAT + BREATH™", "bwb": "Begin with Breath", "nk": "First Aid Kit", "wub": "Wake Up & Breathe", "ab": "About us", "cert": "BEAT + BREATH™ Certification", "wlnk": "Waitlist: First Aid Kit", "wlcert": "Waitlist: Certification", "wlaff": "Waitlist: Affiliate program", "ckdesigns": "Checkout designs", "ckbb_a": "Checkout BEAT + BREATH™ (A)", "ckbb_b": "Checkout BEAT + BREATH™ (B)", "ckbb_c": "Checkout BEAT + BREATH™ (C)", "ckbwb_a": "Checkout Begin with Breath (A)", "ckbwb_b": "Checkout Begin with Breath (B)", "ckbwb_c": "Checkout Begin with Breath (C)", "ckwub_a": "Checkout Wake Up & Breathe (A)", "ckwub_b": "Checkout Wake Up & Breathe (B)", "ckwub_c": "Checkout Wake Up & Breathe (C)"},
+      tabs: {"home": "Home", "corp": "For organizations", "bb": "BEAT + BREATH™", "bwb": "Begin with Breath", "nk": "First Aid Kit", "wub": "Wake Up & Breathe", "ab": "About us", "cert": "BEAT + BREATH™ Certification", "wlnk": "Waitlist: First Aid Kit", "wlcert": "Waitlist: Certification", "wlaff": "Waitlist: Affiliate program", "ckbb": "Checkout: BEAT + BREATH™", "ckbwb": "Checkout: Begin with Breath", "cknk": "Checkout: First Aid Kit", "ckwub": "Checkout: Wake Up & Breathe", "ckroom": "Checkout: The Breathing Room", "ckty": "Thank you"},
       nav: "Pages", lang: "Language", page: "Page", loading: "Loading the page", shapes: "Shapes",
       sh: "Button shape", sp: "Previews every button, tag and label on all seven pages. Leaf is the new default.",
       sample: "Join the waitlist", mine: "new",
@@ -187,7 +186,7 @@ button, select { font: inherit; color: inherit; }
       motionNote: "This device asks for reduced motion, so the pages hold still."
     },
     fr: {
-      tabs: {"home": "Accueil", "corp": "Pour les organisations", "bb": "BEAT + BREATH™", "bwb": "Begin with Breath", "nk": "First Aid Kit", "wub": "Wake Up & Breathe", "ab": "À propos", "cert": "Certification BEAT + BREATH™", "wlnk": "Liste d’attente : First Aid Kit", "wlcert": "Liste d’attente : certification", "wlaff": "Liste d’attente : affiliation", "ckdesigns": "Modèles de commande", "ckbb_a": "Commande BEAT + BREATH™ (A)", "ckbb_b": "Commande BEAT + BREATH™ (B)", "ckbb_c": "Commande BEAT + BREATH™ (C)", "ckbwb_a": "Commande Begin with Breath (A)", "ckbwb_b": "Commande Begin with Breath (B)", "ckbwb_c": "Commande Begin with Breath (C)", "ckwub_a": "Commande Wake Up & Breathe (A)", "ckwub_b": "Commande Wake Up & Breathe (B)", "ckwub_c": "Commande Wake Up & Breathe (C)"},
+      tabs: {"home": "Accueil", "corp": "Pour les organisations", "bb": "BEAT + BREATH™", "bwb": "Begin with Breath", "nk": "First Aid Kit", "wub": "Wake Up & Breathe", "ab": "À propos", "cert": "Certification BEAT + BREATH™", "wlnk": "Liste d’attente : First Aid Kit", "wlcert": "Liste d’attente : certification", "wlaff": "Liste d’attente : affiliation", "ckbb": "Commande : BEAT + BREATH™", "ckbwb": "Commande : Begin with Breath", "cknk": "Commande : First Aid Kit", "ckwub": "Commande : Wake Up & Breathe", "ckroom": "Commande : The Breathing Room", "ckty": "Merci"},
       nav: "Pages", lang: "Langue", page: "Page", loading: "Chargement de la page", shapes: "Formes",
       sh: "Forme des boutons", sp: "S’applique à chaque bouton, étiquette et libellé des six pages. La feuille est la nouvelle forme par défaut.",
       sample: "Liste d’attente", mine: "nouveau",
@@ -251,24 +250,8 @@ button, select { font: inherit; color: inherit; }
     if (f === current) syncMenu();
     doc.addEventListener("click", function (e) { onLink(e, doc); });
     deep(doc);
-    designSwitch(doc, page, lang);
     f.dataset.ready = "1";
     if (pending && pending.key === f.dataset.key) { var p = pending; pending = null; land(f, p); }
-  }
-
-  /* V12: on a checkout design, a small panel to switch between A, B and C (the test copy only) */
-  var SW = {"en": ["Checkout design", "All nine"], "fr": ["Modèle de commande", "Les neuf"]};
-  function designSwitch(doc, page, lang) {
-    var m = /^ck(bb|bwb|wub)_([abc])$/.exec(page); if (!m) return;
-    var box = doc.createElement("nav"); box.setAttribute("aria-label", SW[lang][0]);
-    box.setAttribute("style", "position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:16px 4px;background:#032F38;color:#F6F1E6;font:600 14px/1 'Source Sans 3',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)");
-    var html = '<span style="opacity:.8;margin-right:4px">' + SW[lang][0] + '</span>';
-    "abc".split("").forEach(function (d) {
-      var k = "ck" + m[1] + "_" + d, on = d === m[2];
-      html += '<a href="https://peopleoftheprana.com' + PATH[lang][k] + '" style="display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px 3px;text-decoration:none;font-weight:700;' + (on ? 'background:#F4BA1A;color:#054C59' : 'color:#F6F1E6;border:1.5px solid rgba(246,241,230,.4)') + '"' + (on ? ' aria-current="page"' : '') + '>' + d.toUpperCase() + '</a>';
-    });
-    html += '<a href="https://peopleoftheprana.com' + PATH[lang].ckdesigns + '" style="margin-left:6px;color:#F4BA1A;text-underline-offset:3px">' + SW[lang][1] + '</a>';
-    box.innerHTML = html; doc.body.appendChild(box);
   }
 
   /* frames inside a page (the app): a link to a page on the test copy opens it here; everything else is the app's own business */
@@ -415,7 +398,7 @@ button, select { font: inherit; color: inherit; }
     try { history.replaceState(history.state, "", location.href); return true; } catch (e) { return false; }
   })();
   function route() {
-    var m = HASH ? /^#\/(en|fr)\/(home|bb|bwb|nk|wub|ab|corp|cert|ckbb_a|ckbb_b|ckbb_c|ckbwb_a|ckbwb_b|ckbwb_c|ckwub_a|ckwub_b|ckwub_c|wlnk|wlcert|wlaff|ckdesigns)$/.exec(location.hash) : null;
+    var m = HASH ? /^#\/(en|fr)\/(home|bb|bwb|nk|wub|ab|corp|cert|wlnk|wlcert|wlaff|ckbb|ckbwb|cknk|ckwub|ckroom|ckty)$/.exec(location.hash) : null;
     if (!m) { if (HASH) { try { history.replaceState(null, "", "#/en/home"); } catch (e) {} } m = [0, "en", "home"]; }
     var opt = nextOpt || {}; nextOpt = null;
     show(m[2], m[1], opt);
