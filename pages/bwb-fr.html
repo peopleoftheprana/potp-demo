@@ -7,6 +7,9 @@
   ------------------------------------------------------------------
   Version 15 (V15), le 3 décembre 2026 : le prix est de 299,99 $ CA, comme la page anglaise. Sur ordinateur, « Tout commence
   par la conscience du souffle. » tient sur ses lignes (la deuxième dépassait de quelques pixels à 1440 px).
+  V15, la liste d'envoi sur chaque élément gratuit, comme la page anglaise : le PDF des instructions de pratique (un court
+  formulaire, puis le téléchargement), la minute gratuite, « Comptez vos respirations » et les vidéos (une petite carte, une
+  fois par page, qu'on peut fermer). Mêmes formulaires BreatheCRM que la page anglaise, avec la langue. CONFIRM 4-V15.
 
   Version 12 (V12), le 30 novembre 2026 : « D'autres questions? » sous le titre des questions, avec le bouton « Écrivez-nous »
   (courriel à breathe@peopleoftheprana.com, objet « Question sur Begin with Breath »), comme la page anglaise.
@@ -1255,6 +1258,51 @@ body { margin: 0; background: #F6F1E6; }
 
 /* V15: "Tout commence par la conscience du souffle." fits its line on a computer */
 .potp-r.cx-bwb[lang="fr-CA"] .vs .shout { font-size: clamp(40px, 7.2vw, 104px); }
+
+/* ================= V15: a mailing-list sign-up attached to every free thing ================= */
+.potp-r .sub-dlg { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: auto;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(3, 40, 47, .62); }
+.potp-r .sub-dlg[hidden] { display: none; }
+.potp-r .sub-card { position: relative; width: min(100%, 540px); padding: clamp(22px, 4vw, 36px); border-radius: 26px 4px; background: #F6F1E6; color: #054C59;
+  text-align: left; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .55); }
+.potp-r .sub-card .sub-k { margin: 0; color: #086C7E; font-family: var(--display); font-size: 18px; text-transform: lowercase; }
+.potp-r .sub-card h2 { margin: 6px 0 0; padding-right: 34px; font-family: var(--display); font-weight: 700; font-size: clamp(26px, 3vw, 34px); line-height: 1.08; letter-spacing: -.01em; color: #054C59; }
+.potp-r .sub-card .sub-lead { margin: 10px 0 0; font-size: 17px; line-height: 1.5; }
+.potp-r .sub-cover { float: right; width: 70px; height: auto; margin: 4px 0 8px 18px; border-radius: 3px; box-shadow: 0 12px 24px -16px rgba(5, 76, 89, .7); }
+.potp-r .sub-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #054C59; font: 400 28px/1 var(--body); cursor: pointer; }
+.potp-r .sub-x:hover { background: rgba(5, 76, 89, .08); }
+.potp-r .sub-form { position: relative; display: grid; gap: 12px; margin: 16px 0 0; clear: both; }
+.potp-r .sub-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.potp-r .sub-f { display: grid; gap: 5px; margin: 0; font-size: 14px; font-weight: 700; color: #054C59; }
+.potp-r .sub-f input { width: 100%; min-height: 46px; margin: 0; padding: 10px 12px; border: 1.5px solid rgba(5, 76, 89, .35); border-radius: 10px 2px;
+  background: #FFFFFF; color: #054C59; font: 400 16px/1.3 var(--body); -webkit-appearance: none; appearance: none; }
+.potp-r .sub-f input:focus-visible, .potp-r .sub-c input:focus-visible { outline: 3px solid #F4BA1A; outline-offset: 2px; }
+.potp-r .sub-c { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; font-size: 14px; line-height: 1.4; font-weight: 400; color: #054C59; }
+.potp-r .sub-c input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: #054C59; }
+.potp-r .sub-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.potp-r .sub-form .sub-go { justify-self: start; margin: 2px 0 0; }
+.potp-r .sub-msg { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 700; color: #054C59; }
+.potp-r .sub-msg:empty { display: none; }
+.potp-r .sub-msg a, .potp-r .sub-fine a { color: inherit; text-underline-offset: 3px; }
+.potp-r .sub-fine { margin: 0; font-size: 12px; line-height: 1.45; color: #054C59; opacity: .8; }
+.potp-r .sub-done .sub-row, .potp-r .sub-done .sub-c, .potp-r .sub-done .sub-go { display: none; }
+.potp-r .sub-offer { position: relative; margin: 18px 0 0; padding: 18px 20px 16px; border-radius: 20px 4px; background: #F6F1E6; color: #054C59; text-align: left;
+  box-shadow: 0 0 0 1.5px rgba(5, 76, 89, .14); }
+.potp-r .sub-offer .sub-h { margin: 0; padding-right: 34px; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; color: #054C59; }
+.potp-r .sub-offer .sub-p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #054C59; }
+.potp-r .sub-offer .sub-row { grid-template-columns: minmax(0, 1fr); }
+.potp-r .sub-offer .sub-x { top: 6px; right: 6px; }
+.potp-r .sub-after { max-width: 600px; margin-inline: auto; }
+.potp-r .sub-form .btn.btn-primary.sub-go { background: #054C59; color: #F6F1E6; border-color: #054C59; }
+.potp-r .sub-form .btn.btn-primary.sub-go:hover { background: #086C7E; }
+/* the homepage player: the card comes in beside it on a computer, under it on a phone */
+.potp-r.cx-home .h15 .h15-play > .sub-after { flex: 0 1 440px; align-self: center; max-width: 440px; margin: 0 0 0 clamp(24px, 4vw, 56px); }
+@media (max-width: 900px) { .potp-r.cx-home .h15 .h15-play { flex-wrap: wrap; } .potp-r.cx-home .h15 .h15-play > .sub-after { flex-basis: 100%; margin: 22px 0 0; } }
+@media (max-width: 520px) { .potp-r .sub-row { grid-template-columns: minmax(0, 1fr); } .potp-r .sub-cover { width: 56px; margin-top: 34px; } }
+@media (prefers-reduced-motion: no-preference) { .potp-r .sub-offer, .potp-r .sub-card { animation: potp-sub-in .45s cubic-bezier(.2, .8, .3, 1) both; } }
+@keyframes potp-sub-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 </style>
 <div class="potp-r lang-fr pd bwb cx cx-bwb" lang="fr-CA" data-embed="vimeo">
 
@@ -2127,5 +2175,114 @@ body { margin: 0; background: #F6F1E6; }
       .then(function (j) { if (!j || !j.ok) throw new Error("x"); f.reset(); msg.textContent = M.m_done.replace("{e}", email); btn.disabled = false; })
       .catch(function () { msg.textContent = M.m_err; btn.disabled = false; });
   });
+})();
+</script>
+<script>
+/* V15: a mailing-list sign-up attached to every free thing on this page. A download (a[data-sub-gate]) asks first and starts
+   once the form is sent; a free minute, the breath counter or a video shows a small sign-up card when it ends (or starts,
+   for a video), once, and it can be closed. Each posts to its own BreatheCRM form (data in C.forms), tag newsletter. Anyone
+   who signed up in this browser isn't asked again. Opened from a file or the test copy, nothing is sent. */
+(function () {
+  "use strict";
+  var root = document.querySelector(".potp-r"); if (!root) return;
+  var C = {"lang": "fr", "endpoint": "https://slmjdqejtzlwaeupxvbf.supabase.co/functions/v1/crm-intake", "forms": {"video": "f_mx80sor4s1tfm"}, "t": {"first": "Prénom (facultatif)", "email": "Courriel", "consent": "Oui, ajoutez-moi à la liste d’envoi de People of the Prana : pratiques, nouvelles et offres. Je peux me désabonner en tout temps.", "fine": "People of the Prana, Studio SEED Inc., 725807 Sideroad 22B, Meaford (Ontario) N4L 1W6. <a href=\"https://peopleoftheprana.com/privacy-policy/\">Politique de confidentialité</a>.", "close": "Fermer", "no": "Non merci", "gate_k": "gratuit, avec notre liste d’envoi.", "gate_h": "Recevez les instructions de pratique.", "gate_p": "Inscrivez-vous à la liste d’envoi de People of the Prana, et le téléchargement commence tout de suite.", "gate_btn": "S’abonner et télécharger", "minute_h": "Vous avez aimé cette minute? Il y en a d’autres.", "count_h": "Envie de faire baisser ce chiffre?", "video_h": "Envie d’en voir plus?", "offer_p": "Inscrivez-vous à notre liste d’envoi : de courtes pratiques, des nouvelles et des offres d’Esther et de Ma’amo.", "sub_btn": "S’abonner", "m_email": "Veuillez entrer votre adresse courriel.", "m_consent": "Veuillez cocher la case pour vous inscrire.", "m_wait": "Un instant.", "m_ok": "Merci. Votre inscription est confirmée.", "m_dl": "Merci. Le téléchargement commence.", "m_dl_link": "Il ne démarre pas? Téléchargez le PDF.", "m_test": "Ceci est la copie de test du site : rien n’a été envoyé.", "m_err": "L’inscription n’a pas fonctionné. Veuillez réessayer, ou utiliser l’inscription au bas de la page.", "m_err_dl": "L’inscription n’a pas fonctionné, mais le téléchargement commence."}}, T = C.t, T0 = Date.now(), shown = {};
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+  function signedUp() { return ls("potp-sub") === "1"; }
+  function closedLately(kind) { var x = +ls("potp-sub-x-" + kind) || 0; return Date.now() - x < 30 * 864e5; }
+  function send(kind, data, done) {
+    var body = { form: C.forms[kind], language: C.lang, page: location.href.split("#")[0], t: T0, consent: "yes" };
+    for (var k in data) body[k] = data[k];
+    if (!/^https?:$/.test(location.protocol) || /\.github\.io$/.test(location.hostname)) {
+      done("test"); return;
+    }
+    var over = false, timer = setTimeout(function () { if (!over) { over = true; done("slow"); } }, 5000);
+    fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "omit", keepalive: true })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (over) return; over = true; clearTimeout(timer); done(j && j.ok ? "ok" : "err"); },
+            function () { if (over) return; over = true; clearTimeout(timer); done("err"); });
+  }
+  function formHTML(btn) {
+    return '<form class="sub-form" novalidate><div class="sub-row">' +
+      '<label class="sub-f"><span>' + T.first + '</span><input name="first_name" type="text" autocomplete="given-name"></label>' +
+      '<label class="sub-f"><span>' + T.email + '</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label></div>' +
+      '<label class="sub-c"><input type="checkbox" name="consent" value="yes" required><span>' + T.consent + '</span></label>' +
+      '<label class="sub-hp" aria-hidden="true">Website<input name="hp" type="text" tabindex="-1" autocomplete="off"></label>' +
+      '<button class="btn btn-primary sub-go" type="submit">' + btn + '</button>' +
+      '<p class="sub-msg" role="status" aria-live="polite"></p><p class="sub-fine">' + T.fine + "</p></form>";
+  }
+  /* the form: checks, sends, then answers. after(state) runs once it's done (the download) */
+  function wire(f, kind, extra, after) {
+    var E = f.elements, msg = f.querySelector(".sub-msg"), busy = false;
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault(); if (busy) return;
+      var email = E.email.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = T.m_email; E.email.focus(); return; }
+      if (!E.consent.checked) { msg.textContent = T.m_consent; E.consent.focus(); return; }
+      var data = { first_name: E.first_name.value.trim(), email: email, hp: E.hp.value }; for (var k in extra) data[k] = extra[k];
+      busy = true; msg.textContent = T.m_wait;
+      send(kind, data, function (st) {
+        busy = false;
+        if (st === "ok" || st === "slow") ls("potp-sub", "1");
+        if (st !== "err" || after) f.classList.add("sub-done");
+        msg.textContent = st === "test" ? T.m_test : st === "err" ? (after ? T.m_err_dl : T.m_err) : (after ? T.m_dl : T.m_ok);
+        if (after) after(msg);
+      });
+    });
+  }
+  /* ---- a download: the sign-up first, then the file ---- */
+  var dlg = null, opener = null;
+  function closeGate() { if (!dlg) return; dlg.hidden = true; document.documentElement.style.overflow = ""; if (opener && opener.focus) try { opener.focus({ preventScroll: true }); } catch (e) {} }
+  function getFile(a) {
+    var d = document.createElement("a"); d.href = a.href; d.setAttribute("download", a.getAttribute("download") || ""); d.rel = "noopener";
+    root.appendChild(d); d.click(); d.parentNode.removeChild(d);
+  }
+  function openGate(a) {
+    opener = a; if (dlg) dlg.parentNode.removeChild(dlg);
+    var img = a.closest(".manual-dl") && a.closest(".manual-dl").querySelector("img");
+    dlg = document.createElement("div"); dlg.className = "sub-dlg"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-labelledby", "sub-dlg-h");
+    dlg.innerHTML = '<div class="sub-card"><button class="sub-x" type="button" aria-label="' + T.close + '">&times;</button>' +
+      (img ? '<img class="sub-cover" src="' + img.src + '" alt="">' : "") +
+      '<p class="sub-k">' + T.gate_k + '</p><h2 id="sub-dlg-h">' + T.gate_h + '</h2><p class="sub-lead">' + T.gate_p + "</p>" + formHTML(T.gate_btn) + "</div>";
+    root.appendChild(dlg); document.documentElement.style.overflow = "hidden";
+    dlg.querySelector(".sub-x").addEventListener("click", closeGate);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeGate(); });
+    wire(dlg.querySelector("form"), a.getAttribute("data-sub-gate"), { item: a.getAttribute("data-sub-item") || a.getAttribute("download") || "" }, function (msg) {
+      getFile(a);
+      var l = document.createElement("a"); l.href = a.href; l.setAttribute("download", a.getAttribute("download") || ""); l.textContent = T.m_dl_link;
+      msg.appendChild(document.createTextNode(" ")); msg.appendChild(l);
+    });
+    setTimeout(function () { try { dlg.querySelector('input[name="email"]').focus(); } catch (e) {} }, 40);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!dlg || dlg.hidden) return;
+    if (e.key === "Escape") { closeGate(); return; }
+    if (e.key !== "Tab") return;   /* keep the keyboard inside the dialog */
+    var f = [].slice.call(dlg.querySelectorAll("button, input:not([tabindex='-1']), a[href]")).filter(function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    var a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-sub-gate]") : null; if (!a) return;
+    if (signedUp()) return;   /* already on the list: the file, straight away */
+    e.preventDefault(); e.stopPropagation(); openGate(a);
+  }, true);
+  /* ---- a free minute, the counter, a video: a small card under it, once ---- */
+  window.potpSubOffer = function (kind, host, extra, after) {
+    if (!host || signedUp() || shown[kind] || closedLately(kind) || !C.forms[kind]) return;
+    shown[kind] = 1;
+    var box = document.createElement("div"); box.className = "sub-offer" + (after ? " sub-after" : ""); box.setAttribute("role", "group"); box.setAttribute("aria-labelledby", "sub-h-" + kind);
+    box.innerHTML = '<button class="sub-x" type="button" aria-label="' + T.no + '">&times;</button><p class="sub-h" id="sub-h-' + kind + '">' + T[kind + "_h"] + '</p><p class="sub-p">' + T.offer_p + "</p>" + formHTML(T.sub_btn);
+    if (after) host.parentNode.insertBefore(box, host.nextSibling); else host.appendChild(box);
+    box.querySelector(".sub-x").addEventListener("click", function () { ls("potp-sub-x-" + kind, String(Date.now())); box.parentNode.removeChild(box); });
+    wire(box.querySelector("form"), kind, extra || {}, null);
+  };
+  /* a video: the card appears under it once it starts (after: the card goes under the host, not inside it) */
+  document.addEventListener("click", function (e) {
+    var v = e.target && e.target.closest ? e.target.closest("figure.video [data-vimeo], figure.video .video-go") : null; if (!v) return;
+    var fig = v.closest("figure.video"), id = (v.getAttribute("data-vimeo") || (v.closest("[data-vimeo]") || v).getAttribute("data-vimeo") || "");
+    setTimeout(function () { window.potpSubOffer("video", fig, { item: "vimeo " + id }, true); }, 1500);
+  }, true);
 })();
 </script>
