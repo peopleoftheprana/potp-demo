@@ -320,7 +320,7 @@ document.addEventListener("DOMContentLoaded", function () {
   to the .potp-r wrapper so the body can be pasted into a Divi Fullwidth Code module.
 
   October 27, 2026. The breath counter (hold the circle or the space bar on each inhale), the
-  thermostat that lights your range, the anonymous record sent to the POTP Breath Data plugin,
+  thermostat that lights your range, the anonymous record sent to BreatheCRM,
   the people block (makers and testimonials together), and "Made for you" set as the roster.
   October 27, evening: the trace from the corporate page now runs through all three pages.
   October 28: the leaf shape on buttons and tags (see THE SHAPE), "Get the free app" opens the app
@@ -345,15 +345,15 @@ document.addEventListener("DOMContentLoaded", function () {
   - The footer carries the signature on all four pages: three minutes, one track long,
     22 then 16 then Calm Breath on the beat.
 
-  THE DATA. data-endpoint on the counter is the POTP Breath Data plugin's address
-  (/wp-json/potp/v1/breath-count). Nothing is sent from a file opened on a computer. Each record is
+  THE DATA. data-endpoint on the counter is BreatheCRM's address on Supabase (crm-intake; December 27, 2026: no WordPress
+  plugin). Records are kept in the table app_records. Nothing is sent from a file opened on a computer. Each record is
   anonymous (no name, email or IP), and the page fires a "potp:breath-count" event for Ontraport later.
 
   THE SINGLE FILE. The app in the phone and its five Level 1 tracks travel inside this file, in the
   data blocks at the very end. On the live site the phone loads /app/ and none of those blocks are
   pasted into WordPress.
 
-  Composition, November 11, 2026: the question. The page keeps its order; a subscribe band closes it, and the phone and the app page run version 5.1 of the app, which sends every answer to the POTP App Records plugin. Every footer carries the path through the seven pages.
+  Composition, November 11, 2026: the question. The page keeps its order; a subscribe band closes it, and the phone and the app page run version 5.1 of the app, which sends every answer to BreatheCRM. Every footer carries the path through the seven pages.
   No words or colours changed. The layout rules are in the <style> block marked THE COMPOSITION, just above the page.
   CONFIRM (new): the subscribe band's copy, and the Ontraport form address for its data-endpoint.
 
@@ -364,7 +364,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   November 12, 2026: the English and Canadian French pages built together (the French file ends in -FR); the language link
   points to this page's twin. The app in the phone and on the app page is version 5.1: it sends every answer to
-  the POTP App Records plugin at /wp-json/potp/v1/app.
+  BreatheCRM on Supabase (table app_records).
 
   CONFIRM before publishing (each is also marked in place):
   1. Level names come from the lesson cover art.
@@ -1149,7 +1149,7 @@ body { margin: 0; background: #054C59; }
 
 <style>
 /* ================= THE COMPOSITION (November 11, 2026) =================
-   This page: the question. The page keeps its order; a subscribe band closes it, and the phone and the app page run version 5.1 of the app, which sends every answer to the POTP App Records plugin.
+   This page: the question. The page keeps its order; a subscribe band closes it, and the phone and the app page run version 5.1 of the app, which sends every answer to BreatheCRM.
    Nothing here changes a word or a colour. It only sets where things sit, at 1000 px and wider;
    below that the page is as it was. Remove this <style> block and the page returns to the November 9 layout. */
 
@@ -2125,7 +2125,7 @@ body { margin: 0; background: #054C59; }
           <div class="prob-count">
             <!-- The counter. data-endpoint: where each result is sent (the POTP Breath Data plugin's address on WordPress).
                  Leave it empty to send nothing. Nothing is sent from a file opened on a computer. -->
-            <div class="counter" id="potp-counter" data-endpoint="/wp-json/potp/v1/breath-count">
+            <div class="counter" id="potp-counter" data-endpoint="https://slmjdqejtzlwaeupxvbf.supabase.co/functions/v1/crm-intake">
               <div class="count-strip" id="potp-count-cover" role="timer" aria-label="One minute timer, ready to start">
                 <div class="count-num" aria-hidden="true">
                   <span class="count-big" id="potp-count-big">60</span>
@@ -3074,14 +3074,14 @@ window.addEventListener("message", function (e) {
   function $(id) { return document.getElementById(id); }
 
   /* ---------------- The data: one anonymous record per result ----------------
-     Sent to data-endpoint on the counter (the POTP Breath Data plugin on WordPress).
+     Sent to data-endpoint on the counter (BreatheCRM on Supabase, table app_records).
      No name, email or IP address is sent. The session id lasts until the tab closes, so one
      visitor's counts can be grouped without following anyone around.
      Ontraport, later: this page fires a "potp:breath-count" event with each record, and the plugin
      fires the potp_breath_count_saved action, so either side can pass the number on once someone signs up. */
   var DATA = (function () {
     var endpoint = cc.getAttribute("data-endpoint") || "";
-    var live = !!endpoint && /^https?:$/.test(location.protocol);
+    var live = !!endpoint && /^https?:$/.test(location.protocol) && !/\.github\.io$/.test(location.hostname);   /* never from the test copy */
     var QK = "potp_breath_queue", api = { last: null };
     function id() {
       try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
@@ -3522,7 +3522,9 @@ document.addEventListener("DOMContentLoaded", function () {
   var u8 = new Uint8Array(bin.length);
   for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
   var DOC = new TextDecoder("utf-8").decode(u8);
-  function docFor(start) { return DOC.replace(/<html([^>]*)>/i, '<html$1 data-start="' + start + '">'); }
+  /* on the live site the app keeps its records and sign-ups in BreatheCRM (December 27, 2026); on a file or the test copy it sends nothing */
+  var KEEP = /^https?:$/.test(location.protocol) && !/\.github\.io$/.test(location.hostname) ? ' data-crm="https://slmjdqejtzlwaeupxvbf.supabase.co/functions/v1/crm-intake" data-intake="https://slmjdqejtzlwaeupxvbf.supabase.co/functions/v1/crm-intake" data-intake-forms=\'{"app":"f_mwulv28my5k2k1","bwb":"f_mwulzba0kx023o","nk":"f_mwulzbaa7qt8h7","cert":"f_mwxsw5oaxiz8p5"}\'' : "";
+  function docFor(start) { return DOC.replace(/<html([^>]*)>/i, function (m, x) { return "<html" + x + ' data-start="' + start + '"' + KEEP + ">"; }); }
 
   var phone = document.getElementById("potp-demo");
   var page = document.getElementById("potp-app-page");
