@@ -1104,6 +1104,8 @@ body { margin: 0; background: #054C59; }
   .potp-r .dl16, .potp-r .dl16m b { transition: none; }
 }
 @media print { .potp-r .dl16, .potp-r .dl16m, .potp-r .demo16, .potp-r .sheet16 { display: none !important; } }
+.potp-r .testi-list li[hidden] { display: none; }
+.potp-r .testi-list .t-wait { display: block; margin-top: 8px; font: 400 13px/1.4 var(--body); opacity: .75; }
 </style>
 <div class="potp-r lang-fr cx cx-corp" lang="fr-CA">
 
@@ -1369,13 +1371,13 @@ body { margin: 0; background: #054C59; }
           <li data-perm="ask" hidden>
             <figure>
               <blockquote><p>« Mon système nerveux s’était presque complètement régulé en deux semaines de ce cours. Quel beau rappel que je vis dans mon corps, et pas seulement dans ma tête. »</p></blockquote>
-              <figcaption><span class="t-who">Suzanna</span><span class="t-role">Enseignante au secondaire</span></figcaption>
+              <figcaption><span class="t-who">Suzanna</span><span class="t-role">Enseignante au secondaire</span><span class="t-wait">Aperçu sur la copie d’essai : permission pas encore consignée.</span></figcaption>
             </figure>
           </li>
           <li data-perm="ask" hidden>
             <figure>
               <blockquote><p>« Vous avez changé ma vision de la vie et vous m’avez appris bien plus qu’à respirer. Je n’aurais jamais cru rester immobile. Maintenant, j’ai soif de calme et je sais comment le créer. »</p></blockquote>
-              <figcaption><span class="t-who">Jelena</span><span class="t-role">Gestionnaire de projet et ingénieure</span></figcaption>
+              <figcaption><span class="t-who">Jelena</span><span class="t-role">Gestionnaire de projet et ingénieure</span><span class="t-wait">Aperçu sur la copie d’essai : permission pas encore consignée.</span></figcaption>
             </figure>
           </li>
         </ul>
@@ -2283,6 +2285,7 @@ body { margin: 0; background: #054C59; }
   /* ---------------- the test copy's panel: never on the live site ---------------- */
   function demoPanel() {
     if (LIVE) return;
+    $$("[data-perm=ask]").forEach(function (n) { n.hidden = false; n.parentNode.classList.remove("one16"); });   /* the test copy shows them; the live site never does */
     var d = el("div", "demo16");
     var rows = "";
     if (ROOMS.length) rows += '<div class="dm-row"><span>' + T.dm_voices + '</span><div class="dm-opts" data-dm="voices"><button type="button" data-v="0" aria-pressed="true">' + T.dm_v0 + '</button><button type="button" data-v="1" aria-pressed="false">' + T.dm_v1 + "</button></div></div>";

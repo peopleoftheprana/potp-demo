@@ -1131,6 +1131,8 @@ body { margin: 0; background: #054C59; }
   .potp-r .dl16, .potp-r .dl16m b { transition: none; }
 }
 @media print { .potp-r .dl16, .potp-r .dl16m, .potp-r .demo16, .potp-r .sheet16 { display: none !important; } }
+.potp-r .testi-list li[hidden] { display: none; }
+.potp-r .testi-list .t-wait { display: block; margin-top: 8px; font: 400 13px/1.4 var(--body); opacity: .75; }
 </style>
 <div class="potp-r cx cx-corp">
 
@@ -1396,13 +1398,13 @@ body { margin: 0; background: #054C59; }
           <li data-perm="ask" hidden>
             <figure>
               <blockquote><p>&ldquo;My nervous system had almost completely regulated within two weeks of this course. What a great reminder that I live in my body and not just my mind.&rdquo;</p></blockquote>
-              <figcaption><span class="t-who">Suzanna</span><span class="t-role">High School Teacher</span></figcaption>
+              <figcaption><span class="t-who">Suzanna</span><span class="t-role">High School Teacher</span><span class="t-wait">Preview on the test copy: permission not recorded yet.</span></figcaption>
             </figure>
           </li>
           <li data-perm="ask" hidden>
             <figure>
               <blockquote><p>&ldquo;You changed my views about life and taught me more than just breathing. Never thought I&rsquo;d sit still. Now I crave the calm and know how to create it.&rdquo;</p></blockquote>
-              <figcaption><span class="t-who">Jelena</span><span class="t-role">Project Manager &amp; Engineer</span></figcaption>
+              <figcaption><span class="t-who">Jelena</span><span class="t-role">Project Manager &amp; Engineer</span><span class="t-wait">Preview on the test copy: permission not recorded yet.</span></figcaption>
             </figure>
           </li>
         </ul>
@@ -2308,6 +2310,7 @@ body { margin: 0; background: #054C59; }
   /* ---------------- the test copy's panel: never on the live site ---------------- */
   function demoPanel() {
     if (LIVE) return;
+    $$("[data-perm=ask]").forEach(function (n) { n.hidden = false; n.parentNode.classList.remove("one16"); });   /* the test copy shows them; the live site never does */
     var d = el("div", "demo16");
     var rows = "";
     if (ROOMS.length) rows += '<div class="dm-row"><span>' + T.dm_voices + '</span><div class="dm-opts" data-dm="voices"><button type="button" data-v="0" aria-pressed="true">' + T.dm_v0 + '</button><button type="button" data-v="1" aria-pressed="false">' + T.dm_v1 + "</button></div></div>";
